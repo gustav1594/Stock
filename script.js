@@ -3,6 +3,7 @@ const codeInput = document.querySelector('#stock-code');
 const tabs = Array.from(document.querySelectorAll('.tab'));
 const viewer = document.querySelector('#viewer');
 const currentUrl = document.querySelector('#current-url');
+const externalLink = document.querySelector('#external-link');
 const error = document.querySelector('#error');
 
 const routes = {
@@ -21,6 +22,7 @@ const getUrl = () => routes[selectedSite](lastCode);
 const updateView = () => {
   const url = getUrl();
   currentUrl.textContent = url;
+  externalLink.href = url;
   viewer.src = url;
 };
 

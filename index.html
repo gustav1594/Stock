@@ -9,7 +9,7 @@
   <body>
     <main class="app">
       <h1>証券コードリンクビューア</h1>
-      <form id="code-form" class="code-form">
+      <form id="code-form" class="code-form" novalidate>
         <label for="stock-code">証券コード（4桁）</label>
         <div class="row">
           <input
@@ -18,7 +18,7 @@
             inputmode="numeric"
             autocomplete="off"
             maxlength="4"
-            pattern="\\d{4}"
+            pattern="[0-9]{4}"
             placeholder="例: 7203"
             required
           />
@@ -34,6 +34,9 @@
 
       <section class="viewer-wrap">
         <p id="current-url" class="url"></p>
+        <p class="external-link-wrap">
+          <a id="external-link" href="#" target="_blank" rel="noopener noreferrer">別タブで開く</a>
+        </p>
         <iframe id="viewer" title="株価情報ビューア"></iframe>
       </section>
 
